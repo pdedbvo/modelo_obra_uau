@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contratos e Medições BE</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<header class="top wrap">
+  <div class="brand"><h1>Contratos e medições</h1><span id="sync">Conectando à base…</span></div>
+  <label class="f" style="color:#fff"><span class="lbl" style="color:#ffffffcc">Empreendimento</span>
+    <select id="emp" data-action="emp">
+      <option value="BE09">BE09 · BE Dumont</option>
+      <option value="BE06">BE06 · BE São Paulo</option>
+      <option value="BE02">BE02 · BE Deodoro</option>
+    </select></label>
+  <div class="sp"></div>
+  <button class="btn" data-action="backup">Backup (JSON)</button>
+  <label class="btn" for="imp" style="display:inline-flex;align-items:center">Restaurar backup</label>
+  <input type="file" id="imp" accept=".json" hidden>
+</header>
+
+<div class="app wrap">
+  <aside id="side"></aside>
+  <main id="main" style="min-width:0"></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="banco.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

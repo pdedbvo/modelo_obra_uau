@@ -1,0 +1,9 @@
+rules_version = '2';
+// Versão de teste: leitura e escrita abertas só nas coleções do app.
+// Antes de ir para produção, trocar por regras com login (ex.: request.auth != null).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /contratos/{id} { allow read, write: if true; }
+    match /config/{id}    { allow read, write: if true; }
+  }
+}
